@@ -148,10 +148,22 @@
     .feature-card:hover { border-color: rgba(227,141,114,0.3); box-shadow: 0 4px 24px rgba(0,0,0,0.04); transform: translateY(-2px); }
     .feature-card:hover::before { opacity: 1; }
     .feature-card.feature-card-wide { grid-column: 1 / -1; }
+    .feature-card.feature-card-disabled { background: #f0efec; border-color: #e0dfdc; }
+    .feature-card.feature-card-disabled .feature-icon { background: #e5e4e1; color: #b5b3af; }
+    .feature-card.feature-card-disabled h3 { color: #b5b3af; }
+    .feature-card.feature-card-disabled p { color: #ccc9c4; filter: blur(4px); user-select: none; }
+    .feature-card-disabled-badge {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;
+    }
+    .feature-card-disabled-badge span {
+      display: inline-block; padding: 8px 20px; background: var(--color-primary); color: #fff;
+      border-radius: 100px; font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+    }
     .feature-icon {
       width: 52px; height: 52px; border-radius: 14px; display: flex;
       align-items: center; justify-content: center; font-size: 24px;
       margin-bottom: 20px; background: var(--color-primary-light);
+      color: var(--color-primary);
     }
     .feature-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
     .feature-card p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; }
@@ -253,13 +265,6 @@
     .store-badge-info { display: flex; flex-direction: column; align-items: flex-start; }
     .store-badge-sub { font-size: 11px; font-weight: 400; opacity: 0.7; }
     .store-badge-name { font-size: 16px; font-weight: 700; line-height: 1.2; }
-    @media (max-width: 480px) {
-      .download-qr-group { gap: 20px; }
-      .download-qr-box { width: 130px; height: 130px; padding: 8px; }
-      .store-badges { flex-direction: column; align-items: center; }
-      .download-box { padding: 48px 24px; }
-    }
-
     /* Footer */
     .footer { padding: 40px 0; border-top: 1px solid var(--color-border); background: var(--color-bg-subtle); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; }
@@ -307,7 +312,9 @@
       .hero h1 { font-size: 28px; }
       .download-box { padding: 48px 24px; }
       .download-box h2 { font-size: 22px; }
-      .download-qr-box { width: 140px; height: 140px; padding: 8px; }
+      .download-qr-group { gap: 20px; }
+      .download-qr-box { width: 130px; height: 130px; padding: 8px; }
+      .store-badges { flex-direction: column; align-items: center; }
     }
   </style>
 </head>
@@ -371,8 +378,8 @@
           <span data-lang="ja">HITOBITOの主な機能</span>
                   </h2>
         <p class="section-desc">
-          <span data-lang="ko">여행 매칭부터 실시간 번역 채팅, 로컬 체험까지. 새로운 여행 경험을 제공합니다.</span>
-          <span data-lang="ja">旅マッチングからリアルタイム翻訳チャット、ローカル体験まで。新しい旅の体験を提供します。</span>
+          <span data-lang="ko">여행 매칭부터 실시간 번역 채팅, 피드, 리뷰까지. 새로운 여행 경험을 제공합니다.</span>
+          <span data-lang="ja">旅マッチングからリアルタイム翻訳チャット、フィード、レビューまで。新しい旅の体験を提供します。</span>
                   </p>
       </div>
 
@@ -380,7 +387,7 @@
         <!-- Travel Matching -->
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e38d72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
           <h3>
             <span data-lang="ko">여행 매칭</span>
@@ -400,7 +407,7 @@
         <!-- Chat & Translation -->
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e38d72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3>
             <span data-lang="ko">실시간 채팅 & 자동 번역</span>
@@ -417,59 +424,100 @@
           </ul>
         </div>
 
-        <!-- Local Experiences (추후 공개) -->
-        <div class="feature-card" style="background: #f0efec; border-color: #e0dfdc; position: relative; overflow: hidden;">
-          <div class="feature-icon" style="background: #e5e4e1;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b5b3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <!-- Feed -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
           </div>
-          <h3 style="color: #b5b3af;">
-            <span data-lang="ko">로컬 체험</span>
-            <span data-lang="ja">ローカル体験</span>
-                      </h3>
-          <p style="color: #ccc9c4; filter: blur(4px); user-select: none;">
-            <span data-lang="ko">현지인이 직접 등록한 맛집, 문화, 액티비티, 자연 체험을 지도에서 확인하고 참여하세요.</span>
-            <span data-lang="ja">現地の人が登録したグルメ、文化、アクティビティ、自然体験を地図で確認して参加しましょう。</span>
-                      </p>
-          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
-            <span style="display: inline-block; padding: 8px 20px; background: var(--color-primary); color: #fff; border-radius: 100px; font-size: 14px; font-weight: 700; letter-spacing: 0.02em;">
-              <span data-lang="ko">추후 공개</span>
-              <span data-lang="ja">近日公開</span>
-                          </span>
-          </div>
+          <h3>
+            <span data-lang="ko">피드</span>
+            <span data-lang="ja">フィード</span>
+          </h3>
+          <p>
+            <span data-lang="ko">여행 중 순간의 감상이나 일상을 사진과 함께 공유할 수 있는 SNS형 게시판. 좋아요, 댓글, 번역을 지원합니다.</span>
+            <span data-lang="ja">旅先での瞬間の感想や日常を写真と共に共有できるSNS型掲示板。いいね、コメント、翻訳に対応しています。</span>
+          </p>
+          <ul class="feature-list">
+            <li><span data-lang="ko">순간: 텍스트 중심 짧은 글 (자유/여행/맛집)</span><span data-lang="ja">瞬間: テキスト中心の短い投稿（自由/旅行/グルメ）</span></li>
+            <li><span data-lang="ko">일상: 사진 + 텍스트 + 태그</span><span data-lang="ja">日常: 写真 + テキスト + タグ</span></li>
+            <li><span data-lang="ko">좋아요, 댓글, 자동 번역 지원</span><span data-lang="ja">いいね、コメント、自動翻訳対応</span></li>
+          </ul>
         </div>
 
         <!-- Safety -->
         <div class="feature-card">
           <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e38d72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3>
             <span data-lang="ko">안전한 환경</span>
             <span data-lang="ja">安全な環境</span>
                       </h3>
           <p>
-            <span data-lang="ko">휴대폰 인증, 신고/차단 기능, 매너 온도 시스템으로 안전하고 건전한 커뮤니티를 유지합니다.</span>
-            <span data-lang="ja">電話番号認証、通報/ブロック機能、マナー温度システムで安全で健全なコミュニティを維持します。</span>
+            <span data-lang="ko">휴대폰 인증, 신분증 인증, 신고/차단 기능, 매너 온도 시스템으로 안전하고 건전한 커뮤니티를 유지합니다.</span>
+            <span data-lang="ja">電話番号認証、身分証認証、通報/ブロック機能、マナー温度システムで安全で健全なコミュニティを維持します。</span>
                       </p>
           <ul class="feature-list">
             <li><span data-lang="ko">휴대폰 인증</span><span data-lang="ja">電話番号認証</span></li>
+            <li><span data-lang="ko">신분증 인증 (OCR 기반, 인증 배지 표시)</span><span data-lang="ja">身分証認証（OCR基盤、認証バッジ表示）</span></li>
             <li><span data-lang="ko">신고/차단 기능</span><span data-lang="ja">通報/ブロック機能</span></li>
             <li><span data-lang="ko">매너 온도 시스템</span><span data-lang="ja">マナー温度システム</span></li>
           </ul>
         </div>
 
+        <!-- Review & Manner Temperature -->
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>
+            <span data-lang="ko">리뷰 & 매너 온도</span>
+            <span data-lang="ja">レビュー & マナー温度</span>
+          </h3>
+          <p>
+            <span data-lang="ko">매칭 후 상대방에게 별점, 태그, 코멘트 리뷰를 남길 수 있습니다. 리뷰 평균으로 매너 온도가 자동 계산되어 신뢰할 수 있는 커뮤니티를 만듭니다.</span>
+            <span data-lang="ja">マッチング後に相手に星評価、タグ、コメントレビューを残せます。レビュー平均でマナー温度が自動計算され、信頼できるコミュニティを作ります。</span>
+          </p>
+          <ul class="feature-list">
+            <li><span data-lang="ko">별점(1~5) + 태그 + 코멘트 리뷰</span><span data-lang="ja">星評価(1~5) + タグ + コメントレビュー</span></li>
+            <li><span data-lang="ko">리뷰 기반 매너 온도 자동 계산</span><span data-lang="ja">レビュー基盤マナー温度自動計算</span></li>
+            <li><span data-lang="ko">프로필에서 신뢰도 확인 가능</span><span data-lang="ja">プロフィールで信頼度を確認可能</span></li>
+          </ul>
+        </div>
+
+        <!-- Local Experiences (추후 공개) -->
+        <div class="feature-card feature-card-disabled">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>
+            <span data-lang="ko">로컬 체험</span>
+            <span data-lang="ja">ローカル体験</span>
+          </h3>
+          <p>
+            <span data-lang="ko">현지인이 직접 등록한 맛집, 문화, 액티비티, 자연 체험을 지도에서 확인하고 참여하세요.</span>
+            <span data-lang="ja">現地の人が登録したグルメ、文化、アクティビティ、自然体験を地図で確認して参加しましょう。</span>
+          </p>
+          <div class="feature-card-disabled-badge">
+            <span>
+              <span data-lang="ko">추후 공개</span>
+              <span data-lang="ja">近日公開</span>
+            </span>
+          </div>
+        </div>
+
         <!-- Social Login -->
         <div class="feature-card feature-card-wide">
           <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e38d72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
           </div>
           <h3>
             <span data-lang="ko">간편 소셜 로그인</span>
             <span data-lang="ja">簡単ソーシャルログイン</span>
                       </h3>
           <p>
-            <span data-lang="ko">Google, LINE, Apple 계정으로 간편하게 시작하세요. 복잡한 가입 절차 없이 바로 이용할 수 있습니다.</span>
-            <span data-lang="ja">Google、LINE、Appleアカウントで簡単にスタート。複雑な登録手続きなしですぐに利用できます。</span>
+            <span data-lang="ko">Google, LINE, Apple 계정으로 간편하게 시작하세요. 복잡한 가입 절차 없이 바로 이용할 수 있습니다. 시스템 설정 연동 다크모드도 지원합니다.</span>
+            <span data-lang="ja">Google、LINE、Appleアカウントで簡単にスタート。複雑な登録手続きなしですぐに利用できます。システム設定連動のダークモードにも対応しています。</span>
                       </p>
         </div>
       </div>
@@ -488,11 +536,11 @@
       </div>
       <!-- Platform Tabs -->
       <div class="platform-tabs">
-        <button class="platform-tab active" onclick="switchPlatform('appstore')">
+        <button class="platform-tab active" onclick="switchPlatform('appstore', this)">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           App Store
         </button>
-        <button class="platform-tab" onclick="switchPlatform('googleplay')">
+        <button class="platform-tab" onclick="switchPlatform('googleplay', this)">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.3 2.3-8.636-8.632z"/></svg>
           Google Play
         </button>
@@ -605,13 +653,13 @@
           <div class="download-qr-group">
             <div class="download-qr-item">
               <div class="download-qr-box">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&format=svg&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.simsimdev.mobile%26hl%3Dko%26gl%3DKR" alt="QR Code - Google Play 한국">
+                <img src="../assets/images/hitobito/qr-googleplay-ko.svg" alt="QR Code - Google Play 한국">
               </div>
               <span class="download-qr-store">Google Play</span>
             </div>
             <div class="download-qr-item">
               <div class="download-qr-box">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&format=svg&data=https%3A%2F%2Fapps.apple.com%2Fkr%2Fapp%2Fid6768179325" alt="QR Code - App Store 한국">
+                <img src="../assets/images/hitobito/qr-appstore-ko.svg" alt="QR Code - App Store 한국">
               </div>
               <span class="download-qr-store">App Store</span>
             </div>
@@ -622,7 +670,7 @@
             <a href="https://play.google.com/store/apps/details?id=com.simsimdev.mobile&hl=ko&gl=KR" target="_blank" rel="noopener" class="store-badge" aria-label="Google Play">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.3 2.3-8.636-8.632z"/></svg>
               <div class="store-badge-info">
-                <span class="store-badge-sub">GET IT ON</span>
+                <span class="store-badge-sub">Download on the</span>
                 <span class="store-badge-name">Google Play</span>
               </div>
             </a>
@@ -641,13 +689,13 @@
           <div class="download-qr-group">
             <div class="download-qr-item">
               <div class="download-qr-box">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&format=svg&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.simsimdev.mobile%26hl%3Dja%26gl%3DJP" alt="QR Code - Google Play 日本">
+                <img src="../assets/images/hitobito/qr-googleplay-ja.svg" alt="QR Code - Google Play 日本">
               </div>
               <span class="download-qr-store">Google Play</span>
             </div>
             <div class="download-qr-item">
               <div class="download-qr-box">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&format=svg&data=https%3A%2F%2Fapps.apple.com%2Fjp%2Fapp%2Fid6768179325" alt="QR Code - App Store 日本">
+                <img src="../assets/images/hitobito/qr-appstore-ja.svg" alt="QR Code - App Store 日本">
               </div>
               <span class="download-qr-store">App Store</span>
             </div>
@@ -658,7 +706,7 @@
             <a href="https://play.google.com/store/apps/details?id=com.simsimdev.mobile&hl=ja&gl=JP" target="_blank" rel="noopener" class="store-badge" aria-label="Google Play">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.3 2.3-8.636-8.632z"/></svg>
               <div class="store-badge-info">
-                <span class="store-badge-sub">GET IT ON</span>
+                <span class="store-badge-sub">Download on the</span>
                 <span class="store-badge-name">Google Play</span>
               </div>
             </a>
@@ -696,7 +744,7 @@
                         <a href="mailto:simsim_dev@simsimlounge.net">simsim_dev@simsimlounge.net</a>
           </p>
         </div>
-        <p class="footer-copyright">&copy; 2025 SimSim Lounge Inc. All rights reserved.</p>
+        <p class="footer-copyright">&copy; 2025-2026 SimSim Lounge Inc. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -709,11 +757,11 @@
       });
     }
 
-    function switchPlatform(platform) {
+    function switchPlatform(platform, el) {
       document.querySelectorAll('.platform-tab').forEach(tab => tab.classList.remove('active'));
       document.querySelectorAll('.screenshots-gallery').forEach(g => g.classList.remove('active'));
       document.querySelector(`#gallery-${platform}`).classList.add('active');
-      event.currentTarget.classList.add('active');
+      el.classList.add('active');
     }
   </script>
 
