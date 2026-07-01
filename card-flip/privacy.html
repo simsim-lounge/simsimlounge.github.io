@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인정보처리방침 - Card Flip</title>
+  <style>
+    :root {
+      --primary: #3182F6;
+      --primary-dark: #1B64DA;
+      --bg: #F5F6F8;
+      --text: #191F28;
+      --text-sub: #8B95A1;
+      --white: #FFFFFF;
+      --border: #E5E8EB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4A9AF5, #1B64DA);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .header-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .header-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .update-date {
+      text-align: right;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .section {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .section-title {
+      display: inline;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .section-body {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #4E5968;
+      line-height: 1.8;
+    }
+
+    .section-body ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section-body ul li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .section-body ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .highlight-box {
+      background: #F0F6FF;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--primary-dark);
+      line-height: 1.6;
+    }
+
+    .contact-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .contact-box .label {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .contact-box .value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-icon">🃏</div>
+    <div class="header-title">Card Flip 개인정보처리방침</div>
+    <div class="header-sub">카드 플립 짝 맞추기 게임</div>
+  </div>
+
+  <div class="container">
+    <div class="update-date">시행일: 2026년 7월 1일</div>
+
+    <div class="section">
+      <span class="section-num">1</span>
+      <span class="section-title">수집하는 개인정보</span>
+      <div class="section-body">
+        <div class="highlight-box">
+          Card Flip은 사용자의 개인정보를 수집하지 않습니다.
+        </div>
+        <p style="margin-top:12px;">
+          본 앱은 회원가입, 로그인, 결제 기능이 없으며,
+          서버와의 통신을 하지 않는 오프라인 게임입니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-num">2</span>
+      <span class="section-title">기기 내 저장 데이터</span>
+      <div class="section-body">
+        <p>앱은 사용자 기기 내에 다음 데이터를 로컬 저장합니다:</p>
+        <ul>
+          <li>난이도별 최고 점수 기록</li>
+          <li>온보딩 화면 표시 여부</li>
+        </ul>
+        <p>
+          이 데이터는 기기 내 로컬 저장소(localStorage)에만 저장되며,
+          외부 서버로 전송되지 않습니다. 앱을 삭제하면 모든 데이터가 함께 삭제됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-num">3</span>
+      <span class="section-title">제3자 제공 및 광고</span>
+      <div class="section-body">
+        <ul>
+          <li>제3자에게 개인정보를 제공하지 않습니다</li>
+          <li>광고 SDK를 포함하지 않습니다</li>
+          <li>분석(Analytics) 도구를 사용하지 않습니다</li>
+          <li>외부 서버와 통신하지 않습니다</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-num">4</span>
+      <span class="section-title">아동 개인정보 보호</span>
+      <div class="section-body">
+        <p>
+          본 앱은 아동을 포함한 모든 연령대가 이용할 수 있으며,
+          어떠한 사용자로부터도 개인정보를 수집하지 않습니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-num">5</span>
+      <span class="section-title">개인정보처리방침 변경</span>
+      <div class="section-body">
+        <p>
+          본 방침이 변경될 경우, 앱 업데이트 또는 본 페이지를 통해 사전 고지합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <div class="label">문의처</div>
+      <div class="value">simsim_dev@simsimlounge.net</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 <a href="https://www.simsimlounge.net/">SimSimLounge</a>. All rights reserved.
+  </div>
+
+</body>
+</html>
