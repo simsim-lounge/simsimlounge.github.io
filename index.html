@@ -1,243 +1,1510 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>심심라운지 | 새로운 연결과 경험을 만드는 회사</title>
-  <meta name="description" content="심심라운지는 사람과 사람 사이의 새로운 연결을 만듭니다. 반려견 모임 플랫폼 심댕모임, 한일 교류 매칭 플랫폼 히토비토를 운영합니다.">
-  <meta name="theme-color" content="#3B82F6">
-  <meta property="og:title" content="심심라운지 | 새로운 연결과 경험을 만드는 회사">
-  <meta property="og:description" content="사람과 사람 사이의 새로운 연결을 만듭니다.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>S</text></svg>">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>심심라운지 | 새로운 연결과 경험을 만드는 회사</title>
+    <meta
+      name="description"
+      content="심심라운지는 사람과 사람 사이의 새로운 연결을 만듭니다. 반려견 모임 플랫폼 심댕모임, 한일 교류 매칭 플랫폼 히토비토를 운영합니다."
+    />
+    <meta name="theme-color" content="#818CF8" />
+    <meta
+      property="og:title"
+      content="심심라운지 | 새로운 연결과 경험을 만드는 회사"
+    />
+    <meta
+      property="og:description"
+      content="사람과 사람 사이의 새로운 연결을 만듭니다."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>S</text></svg>"
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <style>
+      :root {
+        --color-primary: #818cf8;
+        --color-primary-dark: #6366f1;
+        --color-accent: #f472b6;
+        --color-accent-2: #34d399;
+        --color-text: #f1f5f9;
+        --color-text-secondary: #94a3b8;
+        --color-text-tertiary: #64748b;
+        --color-bg: #0b0f1a;
+        --color-bg-card: #111827;
+        --color-bg-card-hover: #1e293b;
+        --color-border: #1e293b;
+        --color-border-hover: #334155;
+        --font-sans:
+          "Pretendard Variable", "Pretendard", -apple-system,
+          BlinkMacSystemFont, sans-serif;
+      }
 
-  <!-- Navigation -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#" class="nav-logo"><img src="assets/images/logo-simsimlounge.svg" alt="심심라운지" height="32"></a>
-      <ul class="nav-links">
-        <li><a href="#about">회사 소개</a></li>
-        <li><a href="#services">서비스</a></li>
-        <li><a href="#company">회사 정보</a></li>
-        <li><a href="#contact" class="nav-contact">문의하기</a></li>
-      </ul>
-      <button class="nav-mobile-btn" aria-label="메뉴 열기" onclick="document.querySelector('.nav-links').classList.toggle('nav-open')">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        font-family: var(--font-sans);
+        color: var(--color-text);
+        background: var(--color-bg);
+        line-height: 1.7;
+        font-size: 16px;
+        word-break: keep-all;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">We connect people</div>
-      <h1>
-        새로운 연결과 경험을<br>
-        만드는 회사, <span class="highlight">심심라운지</span>
-      </h1>
-      <p class="hero-desc">
-        일상 속 작은 설렘부터 새로운 만남까지.<br>
-        심심라운지는 사람과 사람 사이의 의미 있는 연결을 만듭니다.
-      </p>
-      <div class="hero-buttons">
-        <a href="#services" class="btn btn-primary">서비스 보기</a>
-        <a href="#contact" class="btn btn-secondary">문의하기</a>
+      /* ── Grid Background ── */
+      .grid-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+
+      /* ── Nav ── */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(11, 15, 26, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .nav-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo img {
+        height: 28px;
+        filter: brightness(0) invert(1);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--color-text);
+      }
+      .nav-contact {
+        color: var(--color-primary) !important;
+        font-weight: 600 !important;
+        border: 1px solid var(--color-primary) !important;
+        padding: 6px 18px !important;
+        border-radius: 8px !important;
+        transition: all 0.2s !important;
+      }
+      .nav-contact:hover {
+        background: var(--color-primary) !important;
+        color: #0b0f1a !important;
+      }
+      .nav-mobile-btn {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        width: 24px;
+        height: 24px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+      }
+      .nav-mobile-btn span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--color-text);
+        border-radius: 1px;
+      }
+
+      /* ── Hero ── */
+      .hero {
+        padding: 200px 0 140px;
+        text-align: center;
+        position: relative;
+      }
+      .hero-glow {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.3;
+      }
+      .hero-glow-1 {
+        background: var(--color-primary);
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .hero-glow-2 {
+        background: var(--color-accent);
+        top: 100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        opacity: 0.15;
+      }
+      .hero .container {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        margin-bottom: 32px;
+      }
+      .hero-badge .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--color-accent-2);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero h1 {
+        font-size: 68px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        margin-bottom: 24px;
+      }
+      .hero h1 .gradient-text {
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-accent),
+          #fbbf24
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-desc {
+        font-size: 19px;
+        color: var(--color-text-secondary);
+        max-width: 500px;
+        margin: 0 auto 44px;
+        line-height: 1.7;
+      }
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--color-primary);
+        color: #0b0f1a;
+        box-shadow: 0 0 30px rgba(129, 140, 248, 0.3);
+      }
+      .btn-primary:hover {
+        box-shadow: 0 0 50px rgba(129, 140, 248, 0.5);
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+      }
+      .btn-ghost:hover {
+        border-color: var(--color-border-hover);
+        background: var(--color-bg-card);
+      }
+
+      /* 히어로 하단 앱 프리뷰 */
+      .hero-showcase {
+        margin-top: 80px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        perspective: 800px;
+      }
+      .showcase-phone {
+        width: 200px;
+        border-radius: 20px;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.5),
+          0 0 40px rgba(129, 140, 248, 0.1);
+        border: 4px solid #1e293b;
+        transition: transform 0.5s ease;
+      }
+      .showcase-phone:nth-child(1) {
+        transform: rotateY(8deg) translateZ(-20px);
+      }
+      .showcase-phone:nth-child(2) {
+        transform: translateZ(20px) scale(1.05);
+        z-index: 2;
+      }
+      .showcase-phone:nth-child(3) {
+        transform: rotateY(-8deg) translateZ(-20px);
+      }
+      .hero-showcase:hover .showcase-phone:nth-child(1) {
+        transform: rotateY(3deg) translateX(-10px);
+      }
+      .hero-showcase:hover .showcase-phone:nth-child(2) {
+        transform: scale(1.08);
+      }
+      .hero-showcase:hover .showcase-phone:nth-child(3) {
+        transform: rotateY(-3deg) translateX(10px);
+      }
+
+      /* ── Bento Grid ── */
+      .bento {
+        padding: 120px 0;
+        position: relative;
+        z-index: 1;
+      }
+      .bento-header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+      }
+
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto;
+        gap: 16px;
+      }
+      .bento-card {
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 20px;
+        padding: 36px 28px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .bento-card:hover {
+        border-color: var(--color-border-hover);
+        background: var(--color-bg-card-hover);
+        transform: translateY(-2px);
+      }
+      .bento-card.span-2 {
+        grid-column: span 2;
+      }
+      .bento-card-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .bento-card-icon.purple {
+        background: rgba(129, 140, 248, 0.15);
+      }
+      .bento-card-icon.pink {
+        background: rgba(244, 114, 182, 0.15);
+      }
+      .bento-card-icon.green {
+        background: rgba(52, 211, 153, 0.15);
+      }
+      .bento-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .bento-card p {
+        font-size: 14px;
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+      }
+
+      /* ── Services ── */
+      .services {
+        padding: 120px 0;
+        position: relative;
+        z-index: 1;
+      }
+      .services-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .section-desc {
+        font-size: 17px;
+        color: var(--color-text-secondary);
+        max-width: 500px;
+        margin: 12px auto 0;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .service-card {
+        display: block;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .service-card.simdaeng::before {
+        background: linear-gradient(90deg, #fbbf24, #f97316);
+      }
+      .service-card.hitobito::before {
+        background: linear-gradient(
+          90deg,
+          var(--color-primary),
+          var(--color-accent)
+        );
+      }
+      .service-card:hover {
+        border-color: var(--color-border-hover);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      }
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-card-visual {
+        padding: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        height: 260px;
+      }
+      .service-card.simdaeng .service-card-visual {
+        background: linear-gradient(
+          135deg,
+          rgba(251, 191, 36, 0.1),
+          rgba(249, 115, 22, 0.05)
+        );
+      }
+      .service-card.hitobito .service-card-visual {
+        background: linear-gradient(
+          135deg,
+          rgba(129, 140, 248, 0.1),
+          rgba(244, 114, 182, 0.05)
+        );
+      }
+      .service-card-visual img {
+        height: 180px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s;
+      }
+      .service-card:hover .service-card-visual img {
+        transform: scale(1.03);
+      }
+
+      .service-card-body {
+        padding: 28px 32px 32px;
+      }
+      .service-card-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .service-logo-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .service-card-body h3 {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .service-tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      .simdaeng .service-tag {
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.1);
+      }
+      .hitobito .service-tag {
+        color: var(--color-primary);
+        background: rgba(129, 140, 248, 0.1);
+      }
+      .service-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-accent-2);
+        background: rgba(52, 211, 153, 0.1);
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        margin-left: 4px;
+      }
+      .service-status .dot-sm {
+        width: 5px;
+        height: 5px;
+        background: var(--color-accent-2);
+        border-radius: 50%;
+      }
+      .service-card-body p {
+        font-size: 14px;
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+      .service-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-primary);
+        transition: gap 0.2s;
+      }
+      .service-card:hover .service-link {
+        gap: 10px;
+      }
+
+      /* ── CTA ── */
+      .cta {
+        padding: 120px 0;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+      .cta-box {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 72px 48px;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-box::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(129, 140, 248, 0.08),
+          transparent 60%
+        );
+      }
+      .cta-box h2 {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+        position: relative;
+      }
+      .cta-box p {
+        font-size: 16px;
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+        margin-bottom: 36px;
+        position: relative;
+      }
+
+      /* ── Company ── */
+      .company-info {
+        padding: 100px 0;
+        position: relative;
+        z-index: 1;
+      }
+      .company-layout {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 0;
+        max-width: 1000px;
+        margin: 0 auto;
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .brand-panel {
+        padding: 48px 36px;
+        background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+        border-right: 1px solid var(--color-border);
+        display: flex;
+        flex-direction: column;
+      }
+      .brand-logo-box {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-accent)
+        );
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 20px rgba(129, 140, 248, 0.3);
+      }
+      .brand-logo-box span {
+        font-size: 20px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .brand-panel h2 {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 2px;
+      }
+      .brand-panel .eng-name {
+        font-size: 13px;
+        color: var(--color-text-tertiary);
+        margin-bottom: 20px;
+      }
+      .brand-panel .brand-desc {
+        font-size: 14px;
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      .brand-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: auto;
+      }
+      .brand-tag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+      .brand-tag.tag-blue {
+        color: #60a5fa;
+        background: rgba(59, 130, 246, 0.12);
+      }
+      .brand-tag.tag-pink {
+        color: #f472b6;
+        background: rgba(244, 114, 182, 0.12);
+      }
+      .brand-tag.tag-green {
+        color: #34d399;
+        background: rgba(52, 211, 153, 0.12);
+      }
+      .brand-year-block {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .brand-year-block .y-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .brand-year-block .y-value {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-accent)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .detail-panel {
+        padding: 48px 36px;
+        display: flex;
+        flex-direction: column;
+      }
+      .detail-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+      .detail-panel-header h3 {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .detail-panel-header .h-line {
+        flex: 1;
+        height: 1px;
+        background: var(--color-border);
+      }
+      .detail-rows {
+        display: flex;
+        flex-direction: column;
+      }
+      .detail-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        transition: background 0.2s;
+        text-decoration: none;
+        color: inherit;
+      }
+      .detail-row:hover {
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .detail-row-icon {
+        width: 42px;
+        height: 42px;
+        background: var(--color-border);
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .detail-row:hover .detail-row-icon {
+        background: #334155;
+      }
+      .detail-row-icon svg {
+        width: 17px;
+        height: 17px;
+        color: var(--color-text-secondary);
+      }
+      .detail-row-content {
+        flex: 1;
+      }
+      .detail-row-content dt {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+        margin-bottom: 1px;
+      }
+      .detail-row-content dd {
+        font-size: 15px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      .detail-row-arrow {
+        opacity: 0;
+        transition: opacity 0.2s;
+        color: #475569;
+        position: relative;
+      }
+      .detail-row.clickable:hover .detail-row-arrow {
+        opacity: 1;
+      }
+      .copy-tooltip {
+        position: absolute;
+        top: -32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-primary);
+        color: #0b0f1a;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .copy-tooltip.show {
+        opacity: 1;
+      }
+      .detail-footer {
+        margin-top: auto;
+        padding-top: 24px;
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        gap: 10px;
+      }
+      .detail-footer a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-tertiary);
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+        transition: all 0.2s;
+      }
+      .detail-footer a:hover {
+        color: #e2e8f0;
+        border-color: #334155;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      /* ── Footer ── */
+      .footer {
+        padding: 40px 0;
+        border-top: 1px solid var(--color-border);
+        position: relative;
+        z-index: 1;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .footer-left img {
+        height: 22px;
+        filter: brightness(0) invert(1);
+        opacity: 0.6;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a {
+        font-size: 13px;
+        color: var(--color-text-tertiary);
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--color-primary);
+      }
+      .footer-email-copy {
+        font-size: 13px;
+        color: var(--color-text-tertiary);
+        transition: color 0.2s;
+      }
+      .footer-email-copy:hover {
+        color: var(--color-primary);
+      }
+      .footer-copyright {
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+      }
+
+      /* ── Animations ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .delay-1 {
+        transition-delay: 0.1s;
+      }
+      .delay-2 {
+        transition-delay: 0.2s;
+      }
+      .delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* ── Mobile Nav Open ── */
+      .nav-open {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 15, 26, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--color-border);
+        padding: 16px 24px 24px;
+        gap: 4px;
+      }
+      .nav-open a {
+        display: block;
+        padding: 12px 0;
+        font-size: 16px;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 140px 0 100px;
+        }
+        .hero h1 {
+          font-size: 38px;
+        }
+        .hero-desc {
+          font-size: 16px;
+        }
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn {
+          width: 100%;
+          max-width: 280px;
+        }
+        .hero-showcase {
+          gap: 10px;
+        }
+        .showcase-phone {
+          width: 130px;
+        }
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .bento-card.span-2 {
+          grid-column: span 1;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .company-layout {
+          grid-template-columns: 1fr;
+        }
+        .brand-panel {
+          border-right: none;
+          border-bottom: 1px solid var(--color-border);
+          padding: 32px 24px;
+        }
+        .brand-year-block {
+          margin-top: 20px;
+        }
+        .brand-year-block .y-value {
+          font-size: 32px;
+        }
+        .detail-panel {
+          padding: 32px 24px;
+        }
+        .detail-footer {
+          flex-wrap: wrap;
+        }
+        .nav-links {
+          display: none;
+        }
+        .nav-mobile-btn {
+          display: flex;
+        }
+        .footer-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .footer-left {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .cta-box {
+          padding: 48px 24px;
+        }
+        .cta-box h2 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-bg"></div>
+
+    <!-- Nav -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo"
+          ><img src="assets/images/logo-simsimlounge.svg" alt="심심라운지"
+        /></a>
+        <ul class="nav-links">
+          <li><a href="#about">소개</a></li>
+          <li><a href="#services">서비스</a></li>
+          <li><a href="#company">회사</a></li>
+          <li><a href="#contact" class="nav-contact">Contact</a></li>
+        </ul>
+        <button
+          class="nav-mobile-btn"
+          aria-label="메뉴 열기"
+          onclick="
+            document.querySelector('.nav-links').classList.toggle('nav-open')
+          "
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </div>
-  </section>
+    </nav>
 
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div>
-          <span class="section-label">About Us</span>
-          <h2 class="section-title">사람을 잇는<br>서비스를 만듭니다</h2>
-          <p class="section-desc">
-            심심라운지는 "심심한 일상에 활력을"이라는 가치 아래,
-            사람들이 더 쉽게 만나고 더 깊이 연결될 수 있는
-            플랫폼을 기획하고 운영합니다.
-            <br><br>
-            관심사 기반 모임부터 글로벌 교류까지,
-            다양한 형태의 연결을 서비스로 풀어내고 있습니다.
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="container">
+        <div class="hero-badge fade-up">
+          <span class="dot"></span>
+          2개 서비스 운영중
+        </div>
+        <h1 class="fade-up">
+          연결의 새로운<br />
+          <span class="gradient-text">가능성을 만듭니다</span>
+        </h1>
+        <p class="hero-desc fade-up">
+          반려견 모임부터 한일 교류까지.<br />
+          심심라운지는 사람과 사람 사이 연결의 가치를 탐구합니다.
+        </p>
+        <div class="hero-buttons fade-up">
+          <a href="#services" class="btn btn-primary">
+            서비스 보기
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">문의하기</a>
+        </div>
+        <div class="hero-showcase fade-up">
+          <img
+            src="assets/images/hitobito/googleplay_2_main_ko.jpg"
+            alt=""
+            class="showcase-phone"
+          />
+          <img
+            src="assets/images/hitobito/googleplay_3_matching_ko.jpg"
+            alt=""
+            class="showcase-phone"
+          />
+          <img
+            src="assets/images/hitobito/googleplay_4_chat_ko.jpg"
+            alt=""
+            class="showcase-phone"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid -->
+    <section class="bento" id="about">
+      <div class="container">
+        <div class="bento-header fade-up">
+          <span class="section-label">About</span>
+          <h2 class="section-title">심심라운지가 믿는 것들</h2>
+        </div>
+        <div class="bento-grid">
+          <div class="bento-card span-2 fade-up">
+            <div class="bento-card-icon purple">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#818CF8"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>연결이 가치를 만듭니다</h3>
+            <p>
+              심심라운지는 "심심한 일상에 활력을"이라는 비전으로 시작했습니다.
+              기술보다 사람 사이의 관계에 집중하며, 관심사 기반 모임부터 글로벌
+              교류까지 다양한 형태의 연결을 서비스로 풀어냅니다.
+            </p>
+          </div>
+          <div class="bento-card fade-up delay-1">
+            <div class="bento-card-icon pink">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F472B6"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+            </div>
+            <h3>글로벌 확장</h3>
+            <p>
+              한국을 넘어 일본, 아시아까지. 언어와 문화의 벽을 낮추는 서비스를
+              만들어갑니다.
+            </p>
+          </div>
+          <div class="bento-card fade-up delay-1">
+            <div class="bento-card-icon green">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#34D399"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"
+                />
+              </svg>
+            </div>
+            <h3>빠르게 실행</h3>
+            <p>
+              작지만 빠른 팀. 아이디어에서 출시까지 가장 짧은 거리를 추구합니다.
+            </p>
+          </div>
+          <div class="bento-card span-2 fade-up delay-2">
+            <div class="bento-card-icon purple">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#818CF8"
+                stroke-width="2"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <h3>사용자 경험이 곧 제품입니다</h3>
+            <p>
+              쉽고 직관적인 경험을 최우선으로 합니다. 누구나 부담 없이 시작할 수
+              있어야 진짜 연결이 일어납니다. 복잡한 기능보다 한 번의 매칭이 주는
+              설렘에 집중합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-header fade-up">
+          <span class="section-label">Services</span>
+          <h2 class="section-title">만들고 있는 것들</h2>
+          <p class="section-desc">심심라운지가 운영 중인 서비스입니다.</p>
+        </div>
+        <div class="services-grid">
+          <a
+            href="https://www.simdaengmoim.co.kr/"
+            target="_blank"
+            rel="noopener"
+            class="service-card simdaeng fade-up"
+          >
+            <div class="service-card-visual">
+              <img
+                src="assets/images/logo-simdaeng.png"
+                alt="심댕모임"
+                style="height: 140px; border-radius: 20px"
+              />
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-top">
+                <img
+                  src="assets/images/logo-simdaeng.png"
+                  alt=""
+                  class="service-logo-sm"
+                />
+                <h3>심댕모임</h3>
+              </div>
+              <span class="service-tag">반려견 모임 플랫폼</span>
+              <span class="service-status"
+                ><span class="dot-sm"></span>운영중</span
+              >
+              <p>
+                반려견과 함께하는 소셜 모임 플랫폼. 우리 동네 반려견 친구를
+                만들고 특별한 경험을 공유하세요.
+              </p>
+              <span class="service-link"
+                >방문하기
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" /></svg
+              ></span>
+            </div>
+          </a>
+          <a
+            href="hitobito/index.html"
+            class="service-card hitobito fade-up delay-1"
+          >
+            <div class="service-card-visual">
+              <img
+                src="assets/images/hitobito/googleplay_2_main_ko.jpg"
+                alt="히토비토"
+              />
+              <img
+                src="assets/images/hitobito/googleplay_3_matching_ko.jpg"
+                alt="매칭"
+              />
+            </div>
+            <div class="service-card-body">
+              <div class="service-card-top">
+                <img
+                  src="assets/images/logo-hitobito-icon.png"
+                  alt=""
+                  class="service-logo-sm"
+                />
+                <h3>히토비토</h3>
+              </div>
+              <span class="service-tag">한일 교류 매칭</span>
+              <span class="service-status"
+                ><span class="dot-sm"></span>운영중</span
+              >
+              <p>
+                한국과 일본을 잇는 교류 매칭 플랫폼. 언어 교환, 문화 교류, 여행
+                친구까지 연결합니다.
+              </p>
+              <span class="service-link"
+                >알아보기
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" /></svg
+              ></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box fade-up">
+          <h2>더 많은 연결을 준비하고 있어요</h2>
+          <p>
+            심심라운지는 다양한 형태의 연결을 실험합니다.<br />새로운 서비스가
+            궁금하다면 이야기를 나눠보세요.
+          </p>
+          <a href="mailto:simsim_dev@simsimlounge.net" class="btn btn-primary">
+            Contact Us
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company -->
+    <section class="company-info" id="company">
+      <div class="container">
+        <div class="company-layout fade-up">
+          <!-- 좌측: 브랜드 -->
+          <div class="brand-panel">
+            <div class="brand-logo-box"><span>S</span></div>
+            <h2>(주)심심라운지</h2>
+            <p class="eng-name">simsimlounge Inc.</p>
+            <p class="brand-desc">
+              심심한 일상에 활력을.<br />사람과 사람 사이의 의미 있는 연결을
+              만드는 회사입니다.
+            </p>
+            <div class="brand-tags">
+              <span class="brand-tag tag-blue">소셜 플랫폼</span>
+              <span class="brand-tag tag-pink">글로벌 매칭</span>
+              <span class="brand-tag tag-green">커뮤니티</span>
+            </div>
+            <div class="brand-year-block">
+              <div class="y-label">Since</div>
+              <div class="y-value">2025</div>
+            </div>
+          </div>
+
+          <!-- 우측: 정보 -->
+          <div class="detail-panel">
+            <div class="detail-panel-header">
+              <h3>Company Details</h3>
+              <div class="h-line"></div>
+            </div>
+            <dl class="detail-rows">
+              <div class="detail-row">
+                <div class="detail-row-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+                <div class="detail-row-content">
+                  <dt>대표이사</dt>
+                  <dd>심우용</dd>
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-row-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                </div>
+                <div class="detail-row-content">
+                  <dt>사업자등록번호</dt>
+                  <dd>333-88-03453</dd>
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-row-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div class="detail-row-content">
+                  <dt>소재지</dt>
+                  <dd>송파구 오금로11길 55 214동 105호</dd>
+                </div>
+              </div>
+              <div
+                class="detail-row clickable"
+                style="cursor: pointer"
+                onclick="copyEmail(this)"
+              >
+                <div class="detail-row-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div class="detail-row-content">
+                  <dt>이메일</dt>
+                  <dd>simsim_dev@simsimlounge.net</dd>
+                </div>
+                <div class="detail-row-arrow">
+                  <span class="copy-tooltip">복사됨!</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </div>
+              </div>
+            </dl>
+            <div class="detail-footer">
+              <a href="privacy.html">개인정보처리방침</a>
+              <a href="terms.html">이용약관</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-left">
+            <img src="assets/images/logo-simsimlounge.svg" alt="심심라운지" />
+            <div class="footer-links">
+              <a href="privacy.html">개인정보처리방침</a>
+              <a href="terms.html">이용약관</a>
+              <span class="footer-email-copy" style="cursor:pointer;position:relative" onclick="copyEmail(this)">
+                simsim_dev@simsimlounge.net
+                <span class="copy-tooltip">복사됨!</span>
+              </span>
+            </div>
+          </div>
+          <p class="footer-copyright">
+            &copy; 2025 simsimlounge Inc. All rights reserved.
           </p>
         </div>
-        <div class="about-values">
-          <div class="value-item">
-            <div class="value-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div>
-              <h3>연결 중심</h3>
-              <p>기술보다 사람 사이의 관계에 집중합니다. 의미 있는 만남이 일어나는 플랫폼을 지향합니다.</p>
-            </div>
-          </div>
-          <div class="value-item">
-            <div class="value-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <div>
-              <h3>글로벌 확장</h3>
-              <p>한국을 넘어 일본, 아시아까지. 언어와 문화의 벽을 낮추는 서비스를 만들어갑니다.</p>
-            </div>
-          </div>
-          <div class="value-item">
-            <div class="value-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div>
-              <h3>사용자 경험</h3>
-              <p>쉽고 직관적인 경험을 최우선으로 합니다. 누구나 부담 없이 시작할 수 있는 서비스를 만듭니다.</p>
-            </div>
-          </div>
-        </div>
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- Services -->
-  <section class="services" id="services">
-    <div class="container">
-      <div class="services-header">
-        <span class="section-label">Services</span>
-        <h2 class="section-title">심심라운지가 만드는 서비스</h2>
-        <p class="section-desc">관심사와 취향으로 연결되는 새로운 경험을 제공합니다.</p>
-      </div>
-      <div class="services-grid">
+    <script>
+      function copyEmail(el) {
+        navigator.clipboard.writeText('simsim_dev@simsimlounge.net').then(function() {
+          var tooltip = el.querySelector('.copy-tooltip');
+          tooltip.classList.add('show');
+          setTimeout(function() { tooltip.classList.remove('show'); }, 1500);
+        });
+      }
 
-        <!-- 심댕모임 -->
-        <a href="https://www.simdaengmoim.co.kr/" target="_blank" rel="noopener" class="service-card service-card-link">
-          <img src="assets/images/logo-simdaeng.png" alt="심댕모임" class="service-logo">
-          <h3>심댕모임</h3>
-          <span class="service-tag">반려견 모임 플랫폼</span>
-          <span class="service-status service-status-live">서비스 운영중</span>
-          <p>반려견과 함께하는 소셜 모임 플랫폼입니다. 우리 동네 반려견 친구를 만들고, 함께 산책하고, 특별한 경험을 공유하세요.</p>
-          <ul class="service-features">
-            <li>위치 기반 반려견 모임 매칭</li>
-            <li>산책, 카페, 펫 캠핑 등 다양한 모임</li>
-            <li>반려견 프로필 및 소셜 기능</li>
-          </ul>
-        </a>
-
-        <!-- 히토비토 -->
-        <a href="hitobito/" class="service-card service-card-link">
-          <img src="assets/images/logo-hitobito-icon.png" alt="히토비토" class="service-logo">
-          <h3>히토비토</h3>
-          <span class="service-tag">한일 교류 매칭 플랫폼</span>
-          <span class="service-status service-status-live">서비스 운영중</span>
-          <p>한국과 일본을 잇는 교류 매칭 플랫폼입니다. 언어 교환, 문화 교류, 여행 친구까지 다양한 형태의 만남을 연결합니다.</p>
-          <ul class="service-features">
-            <li>한국-일본 1:1 매칭</li>
-            <li>언어 교환 및 문화 교류</li>
-            <li>관심사 기반 맞춤 추천</li>
-          </ul>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Coming Soon -->
-  <section class="coming-soon">
-    <div class="container">
-      <div class="coming-soon-box">
-        <div class="coming-soon-icon">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
-        </div>
-        <h2>더 많은 서비스를 준비하고 있어요</h2>
-        <p>심심라운지는 다양한 형태의 연결을 고민하고 있습니다.<br>새로운 서비스 소식을 기대해주세요.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Company Info -->
-  <section class="company-info" id="company">
-    <div class="container">
-      <div class="company-info-header">
-        <span class="section-label">Company</span>
-        <h2 class="section-title">회사 정보</h2>
-      </div>
-      <dl class="info-grid">
-        <div class="info-item">
-          <dt>회사명</dt>
-          <dd>(주)심심라운지</dd>
-        </div>
-        <div class="info-item">
-          <dt>대표</dt>
-          <dd>심우용</dd>
-        </div>
-        <div class="info-item">
-          <dt>사업자등록번호</dt>
-          <dd>333-88-03453</dd>
-        </div>
-        <div class="info-item">
-          <dt>소재지</dt>
-          <dd>송파구 오금로11길 55 214동 105호</dd>
-        </div>
-        <div class="info-item">
-          <dt>이메일</dt>
-          <dd>simsim_dev@simsimlounge.net</dd>
-        </div>
-        <div class="info-item">
-          <dt>설립</dt>
-          <dd>2025</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Policy Links -->
-  <section class="policy">
-    <div class="container">
-      <div class="policy-links">
-        <a href="privacy.html">개인정보처리방침</a>
-        <a href="terms.html">이용약관</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer" id="contact">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <div class="footer-logo"><img src="assets/images/logo-simsimlounge.svg" alt="심심라운지" height="28"></div>
-          <a href="mailto:simsim_dev@simsimlounge.net" class="footer-email">simsim_dev@simsimlounge.net</a>
-        </div>
-        <p class="footer-copyright">&copy; 2025 simsimlounge Inc. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Minimal JS: mobile nav toggle styles -->
-  <style>
-    .nav-open {
-      display: flex !important;
-      flex-direction: column;
-      position: absolute;
-      top: 64px;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--color-border);
-      padding: 16px 24px 24px;
-      gap: 4px;
-    }
-    .nav-open a {
-      display: block;
-      padding: 12px 0;
-      font-size: 16px;
-    }
-  </style>
-
-</body>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".fade-up")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
 </html>
